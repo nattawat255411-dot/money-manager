@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการรายรับ-รายจ่าย</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- หน้า Login -->
+    <div id="loginPage" class="login-page">
+        <div class="login-box">
+            <h1>💰 Money Manager</h1>
+            <p>ระบบจัดการรายรับ-รายจ่าย</p>
+
+            <input type="text" id="username" placeholder="ชื่อผู้ใช้">
+            <input type="password" id="password" placeholder="รหัสผ่าน">
+
+            <button onclick="login()">เข้าสู่ระบบ</button>
+
+            <p id="loginMessage"></p>
+
+            <hr>
+
+            <p>ยังไม่มีบัญชี?</p>
+            <button class="register-btn" onclick="register()">
+                สมัครสมาชิก
+            </button>
+        </div>
+    </div>
+
+
+    <!-- หน้า Dashboard -->
+    <div id="dashboard" class="dashboard">
+
+        <header>
+            <div>
+                <h1>💰 Money Manager</h1>
+                <p>ระบบจัดการรายรับ-รายจ่าย</p>
+            </div>
+
+            <div>
+                <span id="welcomeUser"></span>
+                <button class="logout" onclick="logout()">ออกจากระบบ</button>
+            </div>
+        </header>
+
+
+        <main>
+
+            <!-- สรุปยอด -->
+            <div class="summary">
+
+                <div class="card balance-card">
+                    <h3>💵 เงินคงเหลือ</h3>
+                    <h2 id="balance">0 บาท</h2>
+                </div>
+
+                <div class="card income-card">
+                    <h3>📈 รายรับเดือนนี้</h3>
+                    <h2 id="monthlyIncome">0 บาท</h2>
+                </div>
+
+                <div class="card expense-card">
+                    <h3>📉 รายจ่ายเดือนนี้</h3>
+                    <h2 id="monthlyExpense">0 บาท</h2>
+                </div>
+
+            </div>
+
+
+            <!-- เลือกเดือน -->
+            <div class="month-box">
+                <label>เลือกเดือนที่ต้องการดู:</label>
+                <input type="month" id="monthSelect" onchange="updateDashboard()">
+            </div>
+
+
+            <!-- เพิ่มรายการ -->
+            <div class="form-box">
+
+                <h2>➕ เพิ่มรายการ</h2>
+
+                <input
+                    type="text"
+                    id="detail"
+                    placeholder="รายละเอียด เช่น ค่าอาหาร"
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="จำนวนเงิน"
+                >
+
+                <input type="date" id="date">
+
+                <select id="type">
+                    <option value="income">💰 รายรับ</option>
+                    <option value="expense">💸 รายจ่าย</option>
+                </select>
+
+                <button onclick="addTransaction()">
+                    เพิ่มรายการ
+                </button>
+
+            </div>
+
+
+            <!-- รายการ -->
+            <div class="history-box">
+
+                <h2>📋 รายการของเดือน</h2>
+
+                <div id="list"></div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
